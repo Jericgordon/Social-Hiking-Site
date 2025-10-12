@@ -44,12 +44,16 @@ function fetchDataFromAPIAndPostToPage(){
 
     postFetcher.postBodyFiller = (json) => {
         if (postFetcher.debug){console.log("inserting data",json)}
+        const placeInfo = {};
+        placeInfo.xcor = json.geometry.coordinates[0][0];
+        placeInfo.ycor = json.geometry.coordinates[0][1];
+        console.log(placeInfo);
         const code = 
         `  <div class="card-body">
                 <div class="card-title hstack">
                     <h5 class="hike-title flex-grow-1">${json.properties.name}</h5>
                     <h6 class="milage">${json.properties.length_mi_}mi</h6>
-                    <a class="map-link" href="/external/gmaps"><span class="material-symbols-outlined">map</span></a>
+                    <a class="map-link" href="/external/gmaps?${new URLSearchParams(placeInfo)}"><span class="material-symbols-outlined">map</span></a>
                 </div>
             </div>`
         return code;
