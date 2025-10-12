@@ -10,23 +10,21 @@ function mongoHikeConnector({
 
   connector.connect = () => {
     const client = new MongoClient(URI);
-    const listings = client.db(DB_NAME).collection(COLLECTION_NAME);
-    return { client, listings };
+    const hikes = client.db(DB_NAME).collection(COLLECTION_NAME);
+    return { client, hikes };
   };
 
-  connector.getListings = async ({ query = {} }) => {
-    const { client, listings } = connector.connect();
+  connector.getHikes = async ({ query = {} }) => {
+    const { client, hikes } = connector.connect();
     try {
-      await listings.find(query).toArray();
+      await hikes.find(query).toArray();
     } catch (err) {
       console.error("Error fetching records");
     } finally {
       client.close();
     }
-
-    return listings;
+    return hikes;
   };
-
   return connector;
 }
 

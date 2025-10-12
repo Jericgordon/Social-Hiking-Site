@@ -1,5 +1,5 @@
-import express from "express";
+function fetchProfileData() {
+    const userPostFetcher = {};
 
-const app = express();
-
-app.post("/api/posts", async (req, res) => {});
+    
+}

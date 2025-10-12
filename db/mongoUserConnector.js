@@ -8,8 +8,6 @@ function mongoUserConnector({
   const connector = {};
   const URI = process.env.MONGODB_URI || defaultUri;
 
-  const activeSessions = {};
-
   const connect = () => {
     const client = new MongoClient(URI);
     const users = client.db(dbName).collection(collection_name);
