@@ -1,11 +1,11 @@
 import { MongoClient } from "mongodb";
 
-function MyMongoDB({
-  dbName = "sample_posts",
+function mongoPostConnector({
+  dbName = "HikingSite",
   collection_name = "posts",
   defaultUri = "mongodb://localhost:27017",
 } = {}) {
-  const me = {};
+  const connector = {};
   const URI = process.env.MONGODB_URI || defaultUri;
 
   const connect = () => {
@@ -15,7 +15,7 @@ function MyMongoDB({
     return { client, posts };
   };
 
-  me.getPosts = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
+  connector.getPosts = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
     const { client, posts } = connect();
     try {
       const data = await posts
@@ -32,8 +32,8 @@ function MyMongoDB({
       await client.close();
     }
   };
-  return me;
+  return connector;
 }
 
-const myMongoDB = MyMongoDB();
-export default myMongoDB;
+const myMongoDBPosts = mongoPostConnector();
+export default myMongoDBPosts;

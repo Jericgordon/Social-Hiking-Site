@@ -17,9 +17,11 @@
   <body>
     <nav class="nav-header-bar navbar navbar-expand">
       <div class="container d-flex justify-content-start">
-        <a href="#" class="brand-name navbar-brand" inert>Happy Trails</a>
+        <a href="./index.html" class="brand-name navbar-brand" inert
+          >Happy Trails</a
+        >
         <ul class="navbar-nav navbar-options flex-grow-1">
-          <li class="nav-item nav-item active">
+          <li class="nav-item">
             <a href="./index.html" class="nav-link text-dark">Home</a>
           </li>
           <li class="nav-item">
@@ -27,7 +29,9 @@
               >Discover Trails</a
             >
           </li>
-          <li class="navbar-item"></li>
+          <li class="navbar-item active">
+            <a href="./login.html" class="nav-link text-dark">Login</a>
+          </li>
         </ul>
         <a
           href="./profile.html"
@@ -40,13 +44,14 @@
       class="container position-absolute top-50 start-50 translate-middle border p-3"
       style="width: 500px"
     >
-      <h2 class="text-center">Sign Up</h2>
+      <h2 class="text-center">Log in</h2>
       <form id="create-user" action="#">
         <div class="mb-3">
           <label for="exampleFormControlTextarea1" class="form-label"
-            >Username</label
+            >Display Name</label
           >
           <input
+            id="display_name"
             class="form-control"
             type="text"
             aria-label="default input example"
@@ -55,6 +60,7 @@
         <div class="form-group">
           <label for="exampleInputEmail1">Email address</label>
           <input
+            id="email"
             type="email"
             class="form-control"
             id="exampleInputEmail1"
@@ -67,6 +73,7 @@
         <div class="form-group mt-2 mb-3">
           <label for="exampleInputPassword1">Password</label>
           <input
+            id="password"
             type="password"
             class="form-control"
             id="exampleInputPassword1"
@@ -82,6 +89,7 @@
         integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
         crossorigin="anonymous"
       ></script>
+      <script src="./js/login.js"></script>
     </footer>
   </body>
 </html>
