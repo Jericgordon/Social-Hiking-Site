@@ -8,15 +8,13 @@ function fetchDataFromAPIAndPostToPage(){
 
     //this is really for style; it's just the leading to the chain of events that will get the data
     //from the API and post it on this page.
-    postFetcher.go = async ()=> {
-        postFetcher.getJson();
-        if (postFetcher.debug){console.log("Starting api call")}
-    }
 
     //call the API and ask for posts
-    postFetcher.getJson = async () => {
+    postFetcher.getJson = async (params = {trailname:"",miles:0,miletype:""}) => {
+        console.log(params)
         if (postFetcher.debug){console.log("Calling Json")}
-        const res = await fetch("/api/trails",{method:"POST",body: new URLSearchParams({trailName:"ridge",pagenumber:1})});
+            
+        const res = await fetch("/api/trails?" + new URLSearchParams(params));
         if (!res.ok){
             console.error("Failed to fetch posts");
         }
@@ -55,9 +53,20 @@ function fetchDataFromAPIAndPostToPage(){
     return postFetcher;
 }
 
+function pageListeners (){
+    me = {};
+    me.searchButton = document.getElementById("")
+
+    return me;
+}
+
+
 
 const hermes = fetchDataFromAPIAndPostToPage();
 
-console.log("start")
-hermes.go();
-console.log("end")
+const params = {trailname:"ridge",miles:5,miletyped:"lte"};
+
+hermes.getJson();
+// console.log("start")
+// hermes.go();
+// console.log("end")
