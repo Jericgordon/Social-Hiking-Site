@@ -1,11 +1,10 @@
 import express from "express";
-import myMongoDB from "../db/myMongoDB.js";
+import myMongoDB from "../db/mongoPostConnector.js";
 
 const router = express.Router();
 
 router.get("/posts", async (req, res) => {
   console.log("Received request for /api/posts");
-
   try {
     const posts = await myMongoDB.getPosts();
     res.json({
@@ -16,3 +15,5 @@ router.get("/posts", async (req, res) => {
     res.status(500).json({ error: "Internal Server Error", posts: [] });
   }
 });
+
+export default router;

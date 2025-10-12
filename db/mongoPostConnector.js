@@ -1,12 +1,16 @@
 import { MongoClient } from "mongodb";
 
-function MyMongoDB({
-  dbName = "sample_posts",
+function mongoPostConnector({
+  dbName = "HikingSite",
   collection_name = "posts",
   defaultUri = "mongodb://localhost:27017",
 } = {}) {
+<<<<<<< HEAD:db/myMongoDB.js
   const me = {};
   me.debug = false;
+=======
+  const connector = {};
+>>>>>>> e9c34fbcf7633e3ef53d9bb0ae1a4d8f6126bf1f:db/mongoPostConnector.js
   const URI = process.env.MONGODB_URI || defaultUri;
 
   const connectToPosts = () => {
@@ -16,6 +20,7 @@ function MyMongoDB({
     return { client, posts };
   };
 
+<<<<<<< HEAD:db/myMongoDB.js
   const connectToTrails = () => {
     const client = new MongoClient(URI);
     const posts = client.db("Social-hiking").collection("hikes");
@@ -25,6 +30,10 @@ function MyMongoDB({
 
   me.getPosts = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
     const { client, posts } = connectToPosts();
+=======
+  connector.getPosts = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
+    const { client, posts } = connect();
+>>>>>>> e9c34fbcf7633e3ef53d9bb0ae1a4d8f6126bf1f:db/mongoPostConnector.js
     try {
       const data = await posts
         .find(query)
@@ -40,6 +49,7 @@ function MyMongoDB({
       await client.close();
     }
   };
+<<<<<<< HEAD:db/myMongoDB.js
 
   me.getTrails = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
     const { client, posts } = connectToTrails();
@@ -59,7 +69,10 @@ function MyMongoDB({
     }
   };
   return me; 
+=======
+  return connector;
+>>>>>>> e9c34fbcf7633e3ef53d9bb0ae1a4d8f6126bf1f:db/mongoPostConnector.js
 }
 
-const myMongoDB = MyMongoDB();
-export default myMongoDB;
+const myMongoDBPosts = mongoPostConnector();
+export default myMongoDBPosts;

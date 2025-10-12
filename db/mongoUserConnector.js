@@ -1,0 +1,89 @@
+import { MongoClient } from "mongodb";
+
+function mongoUserConnector({
+  dbName = "HikingSite",
+  collection_name = "users",
+  defaultUri = "mongodb://localhost:27017",
+} = {}) {
+  const connector = {};
+  const URI = process.env.MONGODB_URI || defaultUri;
+
+  const connect = () => {
+    const client = new MongoClient(URI);
+    const users = client.db(dbName).collection(collection_name);
+    return { client, users };
+  };
+
+  connector.getUsers = async ({ query = {} } = {}) => {
+    const { client, users } = connect();
+    try {
+      const data = await users.find(query).toArray();
+      console.log("Fetched users from MongoDB", data);
+      return data;
+    } catch (err) {
+      console.error("Error fetching users from MongoDB", err);
+      throw err;
+    } finally {
+      await client.close();
+    }
+  };
+
+  connector.loginUsers = async (display_name, email, password) => {
+    const { client, users } = connect();
+    try {
+      const user = await users.findOne({
+        display_name: display_name,
+        email: email,
+        password: password,
+      });
+
+      // if user found
+      if (user) {
+        return {
+          success: true,
+          username: user.display_name,
+        };
+      } else {
+        return {
+          success: false,
+          message: "Issue encountered!",
+        };
+      }
+    } catch (err) {
+      console.error("Error logging in", err);
+      throw err;
+    } finally {
+      await client.close();
+    }
+  };
+
+  connector.signup = async (display_name, email, password) => {
+    const { client, users } = connect();
+    try {
+      const users = await connector.getUsers();
+
+      for (let i = 0; i < users.length; i++) {
+        if (users[i].display_name == display_name) {
+          return {
+            success: false,
+            message: "User already exists!",
+          };
+        }
+      }
+      const newUser = {
+        display_name: display_name,
+        email: email,
+        password: password,
+      };
+      await users.insertOne(newUser);
+    } catch (err) {
+      console.error("Error signing up", err);
+      throw err;
+    } finally {
+      await client.close();
+    }
+  };
+}
+
+const myMongoDBUsers = mongoUserConnector();
+export default myMongoDBUsers;

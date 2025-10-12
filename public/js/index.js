@@ -1,5 +1,4 @@
 
-
 function fetchDataFromAPIAndPostToPage(){
     const postFetcher = {};
 
@@ -21,7 +20,8 @@ function fetchDataFromAPIAndPostToPage(){
         }
 
         //convert to JSON
-        const posts = await res.json();
+        const data = await res.json();
+        const posts = data.posts || data;
         if (postFetcher.debug){console.log("recieved Data",posts)}
         for (let i = 0;i < posts.length;i++){
             postFetcher.postJsonToLocalPage(posts[i]);
@@ -71,7 +71,6 @@ function fetchDataFromAPIAndPostToPage(){
     }
     return postFetcher;
 }
-
 
 console.log("hi");
 
