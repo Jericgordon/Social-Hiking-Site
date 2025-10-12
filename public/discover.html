@@ -49,20 +49,20 @@
       </nav>
     <div class="container-12 searchBar flex-grow-1">
         <div class="d-flex input-group justify-content-center m-1">
-            <input type="text" class="form-control" placeholder="Trail Name">
+            <input id="trailName" type="text" class="form-control" placeholder="Trail Name">
         </div>
         <div class="d-flex input-group justify-content-center m-1">
-            <input type="number" class="milage form-control" placeholder="milage">
+            <input id ="milage" type="number" class="milage form-control" placeholder="milage">
             <div class="input-group-append">
                 <div class="btn-group" role="group">
                     <!-- setup active press in HTML -->
-                    <button type="button" class="btn btn-outline-secondary act">>=</button>
-                    <button type="button" class="btn btn-outline-secondary"><=</button>
+                    <button id="gte" type="button" class="btn btn-outline-secondary active">>=</button>
+                    <button id="lte" type="button" class="btn btn-outline-secondary"><=</button>
                 </div>
             </div>
         </div>
         <div class="d-flex justify-content-end">
-            <button class="search-button btn btn-success justify-content-end">Search</button>
+            <button id="searchButton" class="search-button btn btn-success justify-content-end">Search</button>
         </div>
         
     </div>

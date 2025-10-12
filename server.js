@@ -32,6 +32,6 @@ app.get("/api/posts", (req, res) => {
 });
 
 app.get("/external/gmaps", (req, res) => {
-  console.log(postsApi.data);
-  res.redirect("http://google.com");
+    const {xcor,ycor} = req.query;
+    res.redirect(`https://www.google.com/maps/place/${ycor},${xcor}`);
 });

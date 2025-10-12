@@ -2,7 +2,7 @@ import { MongoClient } from "mongodb";
 
 function mongoTrailConnector({
   dbName = "Social-hiking",
-  collection_name = "trails",
+  collection_name = "hikes",
   defaultUri = "mongodb://localhost:27017",
 } = {}) {
   const me = {};
@@ -11,15 +11,16 @@ function mongoTrailConnector({
 
   const connectToTrails = () => {
     const client = new MongoClient(URI);
-    const posts = client.db(dbName).collection(collection_name);
+    const trails = client.db(dbName).collection(collection_name);
 
-    return { client, posts };
+    return { client, trails };
   };
 
-  me.getTrails = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
-    const { client, posts } = connectToTrails();
+  me.getTrails = async ({ query = {}, pageSize = 20, page = 0 } = {}) => {
+    console.log(query)
+    const { client, trails } = connectToTrails();
     try {
-      const data = await posts
+      const data = await trails
         .find(query)
         .limit(pageSize)
         .skip(pageSize * page)
