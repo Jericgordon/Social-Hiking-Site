@@ -16,7 +16,7 @@ function fetchDataFromAPIAndPostToPage(){
     //call the API and ask for posts
     postFetcher.getJson = async () => {
         if (postFetcher.debug){console.log("Calling Json")}
-        const res = await fetch("/api/trails");
+        const res = await fetch("/api/trails",{method:"POST",body: new URLSearchParams({trailName:"ridge",pagenumber:1})});
         if (!res.ok){
             console.error("Failed to fetch posts");
         }
