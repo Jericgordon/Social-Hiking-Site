@@ -9,8 +9,12 @@ function fetchDataFromAPIAndPostToPage(){
     //this is really for style; it's just the leading to the chain of events that will get the data
     //from the API and post it on this page.
 
+    postFetcher.readQueries = () => {
+        const trailNameField = document.getElementById("trailName").textContent;
+        const miles = document.getElementById("milesNumber")
+    }
     //call the API and ask for posts
-    postFetcher.getJson = async (params = {trailname:"",miles:0,miletype:""}) => {
+    postFetcher.getJson = async (params = {trailname:"",miles:0,milestype:""}) => {
         console.log(params)
         if (postFetcher.debug){console.log("Calling Json")}
             
@@ -54,8 +58,45 @@ function fetchDataFromAPIAndPostToPage(){
 }
 
 function pageListeners (){
-    me = {};
-    me.searchButton = document.getElementById("")
+    const me = {};
+    me.setUpAllListeners = (postFetcher)  =>{
+        me.setupGradationButtons();
+        me.setupSubmitButton(postFetcher);
+    }
+
+    me.setupGradationButtons = () => {
+        const gte = document.getElementById("gte");
+        const lte = document.getElementById("lte");
+        gte.addEventListener("click", () => {
+            gte.classList.add("active");
+            if (lte.classList.contains("active")){
+                lte.classList.remove("active");
+            }
+        });
+        lte.addEventListener("click", () => {
+            lte.classList.add("active");
+            if (gte.classList.contains("active")){
+                gte.classList.remove("active");
+            }
+        });
+        
+
+    }
+    me.setupSubmitButton = (postFetcher) =>{
+        const submitButton = document.getElementById("searchButton");
+        const postHolder = document.getElementById("postHolder");
+
+        submitButton.addEventListener("click", () => {
+            postHolder.innerHTML = "";
+            const params = {};
+            params.milestype = (document.getElementById("gte").classList.contains("active")) ? "gte": "lte";
+            params.miles = document.getElementById("milage").value;
+            params.trailname = document.getElementById("trailName").value;
+            postFetcher.getJson(params);
+        
+        })
+    }
+
 
     return me;
 }
@@ -64,9 +105,10 @@ function pageListeners (){
 
 const hermes = fetchDataFromAPIAndPostToPage();
 
-const params = {trailname:"ridge",miles:5,miletyped:"lte"};
+const listeners = pageListeners();
+listeners.setUpAllListeners(hermes);
 
-hermes.getJson();
+
 // console.log("start")
 // hermes.go();
 // console.log("end")
