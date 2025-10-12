@@ -22,6 +22,12 @@ CS5610 Project 2 - Simple backend with Node + Express + Mongo + HTML5
 ---
 
 ## Screenshots
+Screenshots (SO FAR)
+<img width="1440" height="858" alt="Screenshot 2025-10-12 at 11 22 07 AM" src="https://github.com/user-attachments/assets/d4a96919-f82d-42af-8274-1fb0ff9c129e" />
+<img width="1255" height="647" alt="Screenshot 2025-10-12 at 11 22 27 AM" src="https://github.com/user-attachments/assets/fae37cb9-939b-4a8f-8a20-342784eb6e3c" />
+<img width="1440" height="789" alt="Screenshot 2025-10-12 at 11 23 13 AM" src="https://github.com/user-attachments/assets/32c95d50-1ac8-4d9d-a46d-fbcdc01a62ef" />
+<img width="1440" height="862" alt="Screenshot 2025-10-12 at 11 24 45 AM" src="https://github.com/user-attachments/assets/5ec29a8f-5767-408c-813b-40e4cd64afc8" />
+
 
 ---
 
