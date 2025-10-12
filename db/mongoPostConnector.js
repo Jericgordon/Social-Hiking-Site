@@ -5,12 +5,8 @@ function mongoPostConnector({
   collection_name = "posts",
   defaultUri = "mongodb://localhost:27017",
 } = {}) {
-<<<<<<< HEAD:db/myMongoDB.js
-  const me = {};
-  me.debug = false;
-=======
   const connector = {};
->>>>>>> e9c34fbcf7633e3ef53d9bb0ae1a4d8f6126bf1f:db/mongoPostConnector.js
+  me.debug = false;
   const URI = process.env.MONGODB_URI || defaultUri;
 
   const connectToPosts = () => {
@@ -20,20 +16,8 @@ function mongoPostConnector({
     return { client, posts };
   };
 
-<<<<<<< HEAD:db/myMongoDB.js
-  const connectToTrails = () => {
-    const client = new MongoClient(URI);
-    const posts = client.db("Social-hiking").collection("hikes");
-
-    return { client, posts };
-  };
-
-  me.getPosts = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
-    const { client, posts } = connectToPosts();
-=======
   connector.getPosts = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
     const { client, posts } = connect();
->>>>>>> e9c34fbcf7633e3ef53d9bb0ae1a4d8f6126bf1f:db/mongoPostConnector.js
     try {
       const data = await posts
         .find(query)
@@ -49,9 +33,8 @@ function mongoPostConnector({
       await client.close();
     }
   };
-<<<<<<< HEAD:db/myMongoDB.js
 
-  me.getTrails = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
+  connector.getTrails = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
     const { client, posts } = connectToTrails();
     try {
       const data = await posts
@@ -69,9 +52,6 @@ function mongoPostConnector({
     }
   };
   return me; 
-=======
-  return connector;
->>>>>>> e9c34fbcf7633e3ef53d9bb0ae1a4d8f6126bf1f:db/mongoPostConnector.js
 }
 
 const myMongoDBPosts = mongoPostConnector();

@@ -1,8 +1,4 @@
 import postsApi from "./routes/postsApi.js";
-import loginRouter from "./routes/loginRouter.js";
-import postsRouter from "./routes/postsRouter.js";
-import profileRouter from "./routes/profileRouter.js";
-import PostsRoute from "./routes/posts.js";
 import apiRoute from "./routes/api.js";
 import express from "express";
 
@@ -19,7 +15,7 @@ app.listen(PORT, () => {
 
 app.use(express.static("public"))
 
-app.use("/posts",PostsRoute);
+//app.use("/posts",PostsRoute);
 app.use("/api",apiRoute);
 
 app.get
