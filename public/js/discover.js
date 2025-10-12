@@ -30,6 +30,7 @@ function fetchDataFromAPIAndPostToPage(){
             postFetcher.postJsonToLocalPage(posts.trails[i]);
             if (postFetcher.debug){console.log("logging post",posts.trails[i])}
         }
+        return posts.trails.length || 0;
     }
 
     //serve posts to local page.
@@ -59,10 +60,16 @@ function fetchDataFromAPIAndPostToPage(){
 
 function pageListeners (){
     const me = {};
-    me.setUpAllListeners = (postFetcher)  =>{
+    me.fetching = false;
+    me.resultsCalledOnce = false;
+    me.resultsExhausted = false;
+    me.pageNumber = 0;
+    me.setUpAllListeners = ()  =>{
         me.setupGradationButtons();
-        me.setupSubmitButton(postFetcher);
+        me.setupSubmitButton();
+        me.setupEndlessScroll();
     }
+    me.postFetcher = fetchDataFromAPIAndPostToPage();
 
     me.setupGradationButtons = () => {
         const gte = document.getElementById("gte");
@@ -82,19 +89,57 @@ function pageListeners (){
         
 
     }
-    me.setupSubmitButton = (postFetcher) =>{
+    me.setupSubmitButton = () =>{
         const submitButton = document.getElementById("searchButton");
         const postHolder = document.getElementById("postHolder");
 
-        submitButton.addEventListener("click", () => {
+        submitButton.addEventListener("click",async () => {
+            me.resultsCalledOnce = true;
+            me.resultsExhausted = false;
             postHolder.innerHTML = "";
-            const params = {};
-            params.milestype = (document.getElementById("gte").classList.contains("active")) ? "gte": "lte";
-            params.miles = document.getElementById("milage").value;
-            params.trailname = document.getElementById("trailName").value;
-            postFetcher.getJson(params);
-        
+            me.callForResults();
         })
+    }
+
+    me.callForResults= async (pageNumber=0) => {
+        me.fetching = true;
+        const params = {};
+        params.pagenumber = pageNumber;
+        params.milestype = (document.getElementById("gte").classList.contains("active")) ? "gte": "lte";
+        params.miles = document.getElementById("milage").value;
+        params.trailname = document.getElementById("trailName").value;
+        const len = await me.postFetcher.getJson(params);
+        if (len< 10){
+            me.resultsExhausted = true;
+        }
+        me.fetching = false;
+    }
+
+    me.setupEndlessScroll = () =>{
+    window.addEventListener("scroll", () => {
+        if (me.isTimetoCallMoreResults()){
+            console.log("calling for more results");
+            me.pageNumber++;
+            me.callForResults(me.pageNumber);
+        }
+    })
+
+    }
+
+    me.isTimetoCallMoreResults = () => {
+    //check if we have an active query and we're not actively getting a new thing
+    if (!me.resultsCalledOnce){
+        return false;
+    }
+    if (me.fetching){
+        return false;
+    }
+    if (me.resultsExhausted) {
+        return false;
+    }
+    //return if we're near the bottom
+    return window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
+    
     }
 
 
@@ -102,11 +147,8 @@ function pageListeners (){
 }
 
 
-
-const hermes = fetchDataFromAPIAndPostToPage();
-
 const listeners = pageListeners();
-listeners.setUpAllListeners(hermes);
+listeners.setUpAllListeners();
 
 
 // console.log("start")
