@@ -58,7 +58,7 @@ function mongoUserConnector({
   };
 
   connector.signup = async (display_name, email, password) => {
-    const { client, users } = connect();
+    const { client, user } = connect();
     try {
       const users = await connector.getUsers();
 

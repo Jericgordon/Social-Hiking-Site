@@ -17,8 +17,7 @@ login_form.addEventListener("submit", async (event) => {
   const result = await response.json();
 
   if (result.success) {
-    localStorage.setItem("token", result.token);
-    localStorage.setItem("username", display_name);
+    alert("Login successful!!!");
     window.location.href = "/profile.html";
   } else {
     alert(result.message);

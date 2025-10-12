@@ -1,5 +1,5 @@
 import express from "express";
-import myMongoDBUsers from "./db/mongoDBconnector.js";
+import myMongoDBUsers from "../db/mongoUserConnector.js";
 
 const router = express.Router();
 
@@ -17,11 +17,7 @@ router.post("/login", async (req, res) => {
 
 router.post("/signup", async (req, res) => {
   const { display_name, email, password } = req.body;
-  const result = await mongoUsersConnector.signup(
-    display_name,
-    email,
-    password
-  );
+  const result = await myMongoDBUsers.signup(display_name, email, password);
   if (result.success) {
     console.log("Successfully created new user");
     res.json(result);
@@ -32,11 +28,16 @@ router.post("/signup", async (req, res) => {
 });
 
 router.get("/current_user", (req, res) => {
-  const token = req.headers.authorization;
-  const username = mongoUsersConnector.getUsername(token);
+  const username = req.app.locals.loggedInUser;
+
   if (username) {
     res.json({ username });
   }
+});
+
+router.post("/logout", (req, res) => {
+  req.app.locals.loggedInUser = null;
+  res.json({ success: true });
 });
 
 export default router;

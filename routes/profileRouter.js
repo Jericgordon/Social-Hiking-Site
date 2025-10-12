@@ -1,14 +1,26 @@
 import express from "express";
+import myMongoDB from "../db/mongoPostConnector.js";
 
 const router = express.Router();
 
-router.get("/api/myPosts", async (req, res) => {
+router.get("/myPosts", async (req, res) => {
+  const username = req.app.locals.loggedInUser;
 
-    // if user isn't logged in
-    // show error message
+  // if user isn't logged in
+  // show error message
+  if (!username) {
+    return res.status(401).json({ error: "User not logged in" });
+  }
 
+  try {
     // if user logged in
     // show posts by that user
+    const posts = await myMongoDB.getPostsByUser(username);
+    res.json({ posts });
+  } catch (err) {
+    console.error("Error fetching user posts:", err);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
 });
 
 export default router;

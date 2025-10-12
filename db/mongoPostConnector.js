@@ -6,7 +6,7 @@ function mongoPostConnector({
   defaultUri = "mongodb://localhost:27017",
 } = {}) {
   const connector = {};
-  me.debug = false;
+  connector.debug = false;
   const URI = process.env.MONGODB_URI || defaultUri;
 
   const connectToPosts = () => {
@@ -17,14 +17,16 @@ function mongoPostConnector({
   };
 
   connector.getPosts = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
-    const { client, posts } = connect();
+    const { client, posts } = connectToPosts();
     try {
       const data = await posts
         .find(query)
         .limit(pageSize)
         .skip(pageSize * page)
         .toArray();
-      if (me.debug) {console.log("Fetched posts from MongoDB", data)}
+      if (connector.debug) {
+        console.log("Fetched posts from MongoDB", data);
+      }
       return data;
     } catch (err) {
       console.error("Error fetching posts from MongoDB", err);
@@ -34,24 +36,33 @@ function mongoPostConnector({
     }
   };
 
-  connector.getTrails = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
-    const { client, posts } = connectToTrails();
-    try {
-      const data = await posts
-        .find(query)
-        .limit(pageSize)
-        .skip(pageSize * page)
-        .toArray();
-      if (me.debug) {console.log("Fetched trails from MongoDB", data);}
-      return data;
-    } catch (err) {
-      console.error("Error fetching trails from MongoDB", err);
-      throw err;
-    } finally {
-      await client.close();
-    }
-  };
-  return me; 
+  // No connectToTrails function
+
+  // connector.getTrails = async ({
+  //   query = {},
+  //   pageSize = 20,
+  //   page = 1,
+  // } = {}) => {
+  //   const { client, posts } = connectToTrails();
+  //   try {
+  //     const data = await posts
+  //       .find(query)
+  //       .limit(pageSize)
+  //       .skip(pageSize * page)
+  //       .toArray();
+  //     if (me.debug) {
+  //       console.log("Fetched trails from MongoDB", data);
+  //     }
+  //     return data;
+  //   } catch (err) {
+  //     console.error("Error fetching trails from MongoDB", err);
+  //     throw err;
+  //   } finally {
+  //     await client.close();
+  //   }
+  // };
+
+  return connector;
 }
 
 const myMongoDBPosts = mongoPostConnector();

@@ -1,7 +1,7 @@
 import { MongoClient } from "mongodb";
 
 function mongoHikeConnector({
-  DB_NAME = Social - hiking,
+  DB_NAME = "HikingSite",
   COLLECTION_NAME = hikes,
   DEFAULT_URI = "mongodb://localhost:27017",
 } = {}) {
