@@ -18,10 +18,10 @@ app.use("/api", loginRouter);
 app.use("/api", postsRouter);
 app.use("/api", profileRouter);
 
-app.get("/api/posts", (req, res) => {
-  console.log(postsApi.data);
-  res.json(postsApi);
-});
+// app.get("/api/posts", (req, res) => {
+//   console.log(postsApi.data);
+//   res.json(postsApi);
+// });
 
 app.get("/api/login", (req, res) => {
   console.log("login");

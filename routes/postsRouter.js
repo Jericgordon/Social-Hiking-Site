@@ -1,5 +1,5 @@
 import express from "express";
-import myMongoDB from "../db/myMongoDB.js";
+import myMongoDB from "../db/mongoPostConnector.js";
 
 const router = express.Router();
 
