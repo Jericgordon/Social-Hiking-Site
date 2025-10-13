@@ -4,7 +4,7 @@
 CS5610 Project 2 - Simple backend with Node + Express + Mongo + HTML5
 
 - **Authors:** Jen Gordon and Kinsey Bellerose
-- **Website Link:** 
+- **Website Link:** https://social-hiking-site.onrender.com/
 - **Course Info:** https://johnguerra.co/classes/webDevelopment_fall_2025/
 - **Design Document:** https://docs.google.com/document/d/1RsmJJzFpU5a79cib9MlrD8nJwx0l6WGzG4z0O2bKLD8/edit?usp=sharing
 
