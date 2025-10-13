@@ -38,11 +38,12 @@ router.post("/new", async (req, res) => {
   }
 });
 
-router.delete("/", async (req, res) => {
+router.post("/delete", async (req, res) => {
+  console.log("Deleting",req.body.postID)
   try {
     const postdata = req.body.postID;
     await myMongoDB.deletePost(postdata);
-    res.status(200);
+    res.status(200).redirect("/profile");
   } catch (err) {
     console.error("Error in /api/posts route:", err);
     res.status(500).json({ error: "Internal Server Error", posts: [] });
