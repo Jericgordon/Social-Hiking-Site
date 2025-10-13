@@ -16,9 +16,9 @@ function mongoPostConnector({
     return { client, posts };
   };
 
-  me.getPosts = async ({ query = {}, pageSize = 20, page = 0} = {}) => {
+  me.getPosts = async ({ query = {}, pageSize = 20, page = 0 } = {}) => {
     const { client, posts } = connectToPosts();
-    console.log("getting posts with query",{});
+    console.log("getting posts with query", {});
     try {
       const data = await posts
         .find(query)
@@ -98,6 +98,37 @@ function mongoPostConnector({
     } catch (err) {
       console.error("Error fetching posts from MongoDB", err);
       throw err;
+    } finally {
+      await client.close();
+    }
+  };
+
+  me.updateUserPosts = async (oldName, newName) => {
+    const { client, posts } = connectToPosts();
+    try {
+      console.log("Updating posts from", oldName, "to", newName);
+      const userPosts = await posts.find({ user: oldName }).toArray();
+
+      for (let post of userPosts) {
+        await posts.deleteOne({ _id: post._id });
+
+        const updatedPost = {
+          ...post,
+          user: newName,
+        };
+        await posts.insertOne(updatedPost);
+      }
+
+      return {
+        success: true,
+        message: `Updated ${userPosts.length} posts`,
+      };
+    } catch (err) {
+      console.error("Error fetching posts from MongoDB", err);
+      return {
+        success: false,
+        message: `Error: ${err.message}`,
+      };
     } finally {
       await client.close();
     }
