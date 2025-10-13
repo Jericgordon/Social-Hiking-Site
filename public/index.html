@@ -56,9 +56,9 @@
               <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <form action="/newPost" method="post">
+              <form action="/posts/new" method="post">
                 <div class="mb-2 hstack">
-                  <input name="hike-name" type="text" class="form-control flex-grow-1" id="HikeName" placeholder="Hike Name">
+                  <input name="hikeTitle" type="text" class="form-control flex-grow-1" id="HikeName" placeholder="Hike Name">
                   <div class="input-group">
                     <input name="milage" type="number" class="form-control" id="milage" placeholder="Milage">
                     <span class="input-group-text">mi</span>
@@ -66,12 +66,14 @@
                 </div>
                 <div class="input-group mb-2">
                     <span class="input-group-text">rating</span>
-                    <input name="rating" type="number" min="0" max="5" class="form-control" id="milage" placeholder="Milage">
+                    <input name="rating" type="number" min="0" max="5" class="form-control" id="milage" placeholder="?/5">
                   </div>
               <div class="input-group mb-2">
                 <span class="input-group-text">description</span>
                 <textarea name="description" class="form-control" aria-label="With textarea" placeholder="How was it out there?"></textarea>
               </div>
+              <input type="text" hidden="true" aria-hidden="true" name="user" value="anon">
+              <input type="text" hidden="true" aria-hidden="true" name="trailid" value="0">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Nevermind</button>
                 <button type="submit" class="btn btn-primary">Post!</button>
               </form>
