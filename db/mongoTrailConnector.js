@@ -1,24 +1,39 @@
-import { MongoClient } from "mongodb";
+import { MongoClient,ServerApiVersion } from "mongodb";
 
 function mongoTrailConnector({
-  dbName = "Social-hiking",
+  dbName = "Social-Hiking",
   collection_name = "hikes",
-  defaultUri = process.env.DEFAULT_URI || "mongodb://localhost:27017",
+  defaultUri = process.env.DATABASE_URI || "mongodb://localhost:27017",
 } = {}) {
   const me = {};
-  me.debug = false;
-  const URI = process.env.MONGODB_URI || defaultUri;
+  me.debug = true;
+  const URI = process.env.DATABASE_URI || defaultUri;
+  if (me.debug) {console.log(URI)}
+  const connectToTrails = async () => {
+    const client = new MongoClient(URI, {
+      serverApi: {
+        version: ServerApiVersion.v1,
+        strict: true,
+        deprecationErrors: true,
+      }
+    });
+    try {
+      await client.connect();
+      await client.db("admin").command({ping:1});
+      console.log("connected!");
+      const trails = await client.db(dbName).collection(collection_name);
+      return { client, trails };
 
-  const connectToTrails = () => {
-    const client = new MongoClient(URI);
-    const trails = client.db(dbName).collection(collection_name);
+    } catch (err){
+      console.error(err);
+      throw(err);
+    }
 
-    return { client, trails };
   };
 
   me.getTrails = async ({ query = {}, pageSize = 20, page = 0 } = {}) => {
-    console.log(query);
-    const { client, trails } = connectToTrails();
+    console.log("query",query);
+    const { client, trails } = await connectToTrails();
     try {
       const data = await trails
         .find(query)

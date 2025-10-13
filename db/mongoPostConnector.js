@@ -1,13 +1,13 @@
 import { MongoClient, ObjectId } from "mongodb";
 
 function mongoPostConnector({
-  dbName = "Social-hiking",
+  dbName = "Social-Hiking",
   collection_name = "posts",
-  defaultUri = process.env.DEFAULT_URI || "mongodb://localhost:27017",
+  defaultUri = process.env.DATABASE_URI || "mongodb://localhost:27017",
 } = {}) {
   const me = {};
-  me.debug = false;
-  const URI = process.env.MONGODB_URI || defaultUri;
+  me.debug = true;
+  const URI = process.env.DATABASE_URI || defaultUri;
 
   const connectToPosts = () => {
     const client = new MongoClient(URI);
@@ -16,8 +16,9 @@ function mongoPostConnector({
     return { client, posts };
   };
 
-  me.getPosts = async ({ query = {}, pageSize = 20, page = 1 } = {}) => {
+  me.getPosts = async ({ query = {}, pageSize = 20, page = 0} = {}) => {
     const { client, posts } = connectToPosts();
+    console.log("getting posts with query",{});
     try {
       const data = await posts
         .find(query)

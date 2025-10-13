@@ -1,12 +1,12 @@
 import { MongoClient } from "mongodb";
 
 function mongoHikeConnector({
-  DB_NAME = "HikingSite",
+  DB_NAME = "Hiking",
   COLLECTION_NAME = hikes,
-  DEFAULT_URI = process.env.DEFAULT_URI || "mongodb://localhost:27017",
+  DEFAULT_URI = process.env.DATABASE_URI || "mongodb://localhost:27017",
 } = {}) {
   const connector = {};
-  const URI = process.env.MONGODB_URI || DEFAULT_URI;
+  const URI = process.env.DATABASE_URI || DEFAULT_URI;
 
   connector.connect = () => {
     const client = new MongoClient(URI);

@@ -21,13 +21,13 @@ router.get("/", async (req, res) => {
 
 router.post("/new", async (req, res) => {
   try {
-    //console.log("new post in",req.body);
+    console.log("new post in",req.body);
     const postdata = {};
     postdata.hikeTitle = req.body.hikeTitle;
     postdata.milage = parseInt(req.body.milage);
     postdata.rating = parseInt(req.body.rating);
     postdata.description = req.body.description;
-    postdata.user = req.body.user;
+    postdata.user = req.app.locals.loggedInUser;
     postdata.trailid = parseInt(req.body.trailid);
     await myMongoDB.addPost(postdata);
     res.status(201);

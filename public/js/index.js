@@ -48,19 +48,19 @@ function fetchDataFromAPIAndPostToPage() {
     }
     const code = `<div class="card-body">
                 <div class="card-title hstack">
-                    <h5 class="hike-title flex-grow-1">${json.Trail_Name}</h5>
-                    <h6 class="milage">${json.Mileage}mi</h6>
+                    <h5 class="hike-title flex-grow-1">${json.hikeTitle}</h5>
+                    <h6 class="milage">${json.milage}mi</h6>
                     <div class="rating">
-                        ${postFetcher.putStarValueText(json.Star_Rating)}
+                        ${postFetcher.putStarValueText(json.rating)}
                     </div>
                     <a class="map-link" href="/external/gmaps"><span class="material-symbols-outlined">map</span></a>
                     
                 </div>
                 <div class="card-middle card-title hstack">
-                    <h6 class="difficulty flex-grow-1">${json.Difficulty}</h5>
-                    <h6 class="time">${json.Time_Taken}</h6>
+                    <h6 class="difficulty flex-grow-1">review by ${json.user}</h5>
+    
                 </div>
-                <p class="card-text">${json.Description}</p>
+                <p class="card-text">${json.description}</p>
             </div>`;
     return code;
   };
