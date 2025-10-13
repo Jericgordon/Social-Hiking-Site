@@ -76,4 +76,25 @@ router.put("/update-profile", async (req, res) => {
   }
 });
 
+router.delete("/delete-profile", async (req, res) => {
+  const currentName = req.app.locals.loggedInUser;
+  if (!currentName) {
+    return res.status(401).json({ error: "User not logged in" });
+  }
+  try {
+    const result = await myMongoDBUsers.deleteUser(currentName);
+
+    if (result.success) {
+      req.app.locals.loggedInUser = null;
+      console.log("Deleted user");
+      res.json(result);
+    } else {
+      console.log("Error deleting user");
+      res.status(400).json(result);
+    }
+  } catch (error) {
+    console.error("Error deleting user:", err);
+  }
+});
+
 export default router;
