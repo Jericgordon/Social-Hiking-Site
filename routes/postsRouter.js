@@ -49,6 +49,4 @@ router.delete("/" , async (req,res) => {
   }
 });
 
-router.put("/")
-
 export default router;
