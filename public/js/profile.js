@@ -204,16 +204,16 @@ async function updateProfileStats() {
     const posts = data.posts || data;
     const totalPosts = posts.length;
 
-    
     let totalDistance = 0;
     for (let i = 0; i < posts.length; i++) {
       totalDistance += posts[i].milage || 0;
     }
     document.querySelector("#total-posts").textContent = "Posts: " + totalPosts;
-    document.querySelector("#total-distance").textContent = "Distance: " + totalDistance + " miles";
+    document.querySelector("#total-distance").textContent =
+      "Distance: " + totalDistance + " miles";
   } catch (error) {
     console.error("Profile stats error:", error);
   }
 }
 
-updateProfileStats()
+updateProfileStats();

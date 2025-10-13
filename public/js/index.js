@@ -11,7 +11,7 @@ function fetchDataFromAPIAndPostToPage() {
   };
 
   //call the API and ask for posts
-  postFetcher.getJson = async (params = {pageNumber:0}) => {
+  postFetcher.getJson = async (params = { pageNumber: 0 }) => {
     if (postFetcher.debug) {
       console.log("Calling Json");
     }
@@ -80,8 +80,6 @@ function fetchDataFromAPIAndPostToPage() {
   return postFetcher;
 }
 
-
-
 function pageListeners() {
   const me = {};
   me.fetching = false;
@@ -93,13 +91,12 @@ function pageListeners() {
   };
   me.postFetcher = fetchDataFromAPIAndPostToPage();
 
-
   me.callForResults = async (pageNumber = 0) => {
     me.fetching = true;
     const params = {};
     params.pagenumber = pageNumber;
     const len = await me.postFetcher.getJson(params);
-    console.log("len recieved",len);
+    console.log("len recieved", len);
     if (len < 10) {
       me.resultsExhausted = true;
     }
@@ -109,7 +106,7 @@ function pageListeners() {
   me.setupEndlessScroll = () => {
     console.log("setupEndlessScroll");
     window.addEventListener("scroll", () => {
-        console.log("Scrolling");
+      console.log("Scrolling");
       if (me.isTimetoCallMoreResults()) {
         console.log("calling for more results");
         me.callForResults(me.pageNumber);
@@ -117,17 +114,17 @@ function pageListeners() {
       }
     });
     if (me.isTimetoCallMoreResults()) {
-        console.log("calling for more results");
-        
-        me.callForResults(me.pageNumber);
-        me.pageNumber++;
+      console.log("calling for more results");
+
+      me.callForResults(me.pageNumber);
+      me.pageNumber++;
     }
   };
 
   me.isTimetoCallMoreResults = () => {
     //check if we have an active query and we're not actively getting a new thing
     if (!me.resultsCalledOnce) {
-        me.resultsCalledOnce = true;
+      me.resultsCalledOnce = true;
       return true;
     }
     if (me.fetching) {
