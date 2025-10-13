@@ -1,5 +1,6 @@
 import express from "express";
 import myMongoDB from "../db/mongoTrailConnector.js";
+import testdata from "./postsApi.js"
 
 const router = express.Router();
 
@@ -25,7 +26,6 @@ router.get("/trails", async (req, res) => {
 
   console.log("trailName:",trailname,"miles",miles, "milesType",milestype,"pagenumber",pagenumber);
 
-  
 
   try {
     let trails;
@@ -51,14 +51,16 @@ router.get("/posts", async (req, res) => {
 
 
   try {
-    const posts = await myMongoDB.getPosts();
-    res.json({
-      posts,
-    });
+    // const posts = await myMongoDB.getPosts();
+    // res.json({
+    //   posts,});
+    res.json(testdata);
   } catch (err) {
     console.error("Error in /api/posts route:", err);
     res.status(500).json({ error: "Internal Server Error", posts: [] });
   }
 });
+
+
 
 export default router;

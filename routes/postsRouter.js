@@ -3,7 +3,7 @@ import myMongoDB from "../db/mongoPostConnector.js";
 
 const router = express.Router();
 
-router.get("/posts", async (req, res) => {
+router.get("/", async (req, res) => {
   console.log("Received request for /api/posts");
   try {
     const posts = await myMongoDB.getPosts();
