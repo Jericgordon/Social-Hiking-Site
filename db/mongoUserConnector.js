@@ -52,11 +52,19 @@ function mongoUserConnector({
             success: true,
             username: display_name,
           };
+        } else {
+          return {
+            success: false,
+            message: "Display name already taken",
+          };
         }
       }
     } catch (err) {
       console.error("Error logging in", err);
-      throw err;
+      return {
+        success: false,
+        message: "Error logging in",
+      };
     } finally {
       await client.close();
     }
@@ -88,7 +96,66 @@ function mongoUserConnector({
       };
     } catch (err) {
       console.error("Error signing up", err);
-      throw err;
+      return {
+        success: false,
+        message: "Error signing up",
+      };
+    } finally {
+      await client.close();
+    }
+  };
+
+  connector.updateUserProfile = async (
+    currentName,
+    newName,
+    newEmail,
+    newPassword
+  ) => {
+    const { client, users } = connect();
+    try {
+      const user = await users.findOne({ display_name: currentName });
+
+      // if new name is already taken
+      if (newName && newName !== currentName) {
+        const user = await users.findOne({ display_name: newName });
+        if (user) {
+          return {
+            success: false,
+            message: "Display name already taken",
+          };
+        }
+      }
+
+      console.log("Updating user:", currentName, "with:", {
+        newName,
+        newEmail,
+        newPassword,
+      });
+
+      if (!user) {
+        return { success: false, message: "User not found" };
+      }
+
+      console.log("Found user:", user);
+
+      await users.deleteOne({ display_name: currentName });
+
+      const updatedUser = {
+        display_name: newName || user.display_name,
+        email: newEmail || user.email,
+        password: newPassword || user.password,
+      };
+
+      await users.insertOne(updatedUser);
+      console.log("User updated successfully");
+
+      return {
+        success: true,
+        message: "User updated successfully",
+      };
+    } catch (err) {
+      console.error("Error updating user profile", err);
+      return { success: false, message: "Error updating profile" };
     } finally {
       await client.close();
     }

@@ -15,7 +15,7 @@ router.get("/myPosts", async (req, res) => {
   try {
     // if user logged in
     // show posts by that user
-    const posts = await myMongoDBPosts.getPostsByUser({
+    const posts = await myMongoDBPosts.getPosts({
       query: { user: username },
     });
     res.json({ posts });
@@ -24,5 +24,6 @@ router.get("/myPosts", async (req, res) => {
     res.status(500).json({ error: "Internal Server Error" });
   }
 });
+
 
 export default router;

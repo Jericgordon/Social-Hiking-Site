@@ -2,7 +2,7 @@ function fetchProfileData() {
   const userPostFetcher = {};
 
   userPostFetcher.debug = true;
-  userPostFetcher.body = document.getElementById("postHolder");
+  userPostFetcher.body = document.querySelector("#postHolder");
 
   //this is really for style; it's just the leading to the chain of events that will get the data
   //from the API and post it on this page.
@@ -76,5 +76,34 @@ function fetchProfileData() {
 }
 
 const hermes = fetchProfileData();
-
 hermes.go();
+
+document
+  .querySelector("#update-profile")
+  .addEventListener("click", async () => {
+    const display_name = document.querySelector("#display-name").value;
+    const email = document.querySelector("#email").value;
+    const password = document.querySelector("#password").value;
+
+    const updateData = {};
+    if (display_name) updateData.display_name = display_name;
+    if (email) updateData.email = email;
+    if (password) updateData.password = password;
+
+    const response = await fetch("/api/update-profile", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(updateData),
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      alert("Profile updated!");
+      window.location.href = "/profile.html";
+    } else {
+      alert(result.message);
+    }
+  });

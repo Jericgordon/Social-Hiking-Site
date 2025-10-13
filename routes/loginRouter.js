@@ -42,4 +42,38 @@ router.post("/logout", (req, res) => {
   res.json({ success: true });
 });
 
+router.put("/update-profile", async (req, res) => {
+  const currentName = req.app.locals.loggedInUser;
+  if (!currentName) {
+    return res.status(401).json({ error: "User not logged in" });
+  }
+
+  try {
+    let { display_name, email, password } = req.body;
+
+    display_name = display_name || null;
+    email = email || null;
+    password = password || null;
+
+    const result = await myMongoDBUsers.updateUserProfile(
+      currentName,
+      display_name,
+      email,
+      password
+    );
+
+    if (result.success) {
+      req.app.locals.loggedInUser = display_name;
+      console.log("Successfully updated user");
+      res.json(result);
+    } else {
+      console.log("Failed to update user");
+      res.status(400).json(result);
+    }
+  } catch (err) {
+    console.error("Error updating user:", err);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
 export default router;

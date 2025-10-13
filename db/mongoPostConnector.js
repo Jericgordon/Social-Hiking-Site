@@ -36,8 +36,6 @@ function mongoPostConnector({
     }
   };
 
-  // No connectToTrails function
-
   // connector.getTrails = async ({
   //   query = {},
   //   pageSize = 20,
