@@ -6,7 +6,7 @@ function mongoPostConnector({
   defaultUri = process.env.DATABASE_URI || "mongodb://localhost:27017",
 } = {}) {
   const me = {};
-  me.debug = true;
+  me.debug = false;
   const URI = process.env.DATABASE_URI || defaultUri;
 
   const connectToPosts = () => {
@@ -18,7 +18,7 @@ function mongoPostConnector({
 
   me.getPosts = async ({ query = {}, pageSize = 20, page = 0 } = {}) => {
     const { client, posts } = connectToPosts();
-    console.log("getting posts with query", {});
+    console.log("getting posts with query", {},page);
     try {
       const data = await posts
         .find(query)

@@ -3,6 +3,9 @@ import myMongoDBPosts from "../db/mongoPostConnector.js";
 
 const router = express.Router();
 
+router.use(express.json());
+router.use(express.urlencoded({ extended: true }));
+
 router.get("/myPosts", async (req, res) => {
   const username = req.app.locals.loggedInUser;
 

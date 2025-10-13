@@ -4,6 +4,7 @@ import myMongoDBPosts from "../db/mongoPostConnector.js";
 
 const router = express.Router();
 
+
 function buildQuery(trailname, miles, milestype) {
   const milesExists = miles && (milestype === "lte" || milestype === "gte");
   const nameExists = trailname ? true : false;
@@ -70,9 +71,14 @@ router.get("/trails", async (req, res) => {
   }
 });
 
-router.get("/posts", async (req, res) => {
+router.use(express.json());
+router.use(express.urlencoded({ extended: true }));
+
+router.get("/posts", async (req, res) => { 
+  const {pagenumber} = req.query;
+  console.log("pagenumber:",pagenumber);
   try {
-    const posts = await myMongoDBPosts.getPosts();
+    const posts = await myMongoDBPosts.getPosts({page:pagenumber,query:{},pageSize:10});
     res.json({
       posts,
     });

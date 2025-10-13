@@ -7,6 +7,7 @@ router.use(express.json());
 router.use(express.urlencoded({ extended: true }));
 
 router.get("/", async (req, res) => {
+  const page = req.body.pageNumber || 0;
   console.log("Received request for /api/posts");
   try {
     const posts = await myMongoDB.getPosts();
