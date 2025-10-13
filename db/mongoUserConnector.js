@@ -3,7 +3,7 @@ import { MongoClient } from "mongodb";
 function mongoUserConnector({
   dbName = "HikingSite",
   collection_name = "users",
-  defaultUri = "mongodb://localhost:27017",
+  defaultUri = process.env.DEFAULT_URI || "mongodb://localhost:27017",
 } = {}) {
   const connector = {};
   const URI = process.env.MONGODB_URI || defaultUri;
