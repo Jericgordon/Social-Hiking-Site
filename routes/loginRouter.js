@@ -5,9 +5,11 @@ const router = express.Router();
 
 router.post("/login", async (req, res) => {
   const { display_name, email, password } = req.body;
+
   const result = await myMongoDBUsers.loginUser(display_name, email, password);
   if (result.success) {
     console.log("Successfully logged in");
+    req.app.locals.loggedInUser = result.username;
     res.json(result);
   } else {
     console.log("Failed to log in");

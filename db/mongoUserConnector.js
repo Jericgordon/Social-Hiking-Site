@@ -28,7 +28,7 @@ function mongoUserConnector({
     }
   };
 
-  connector.loginUsers = async (display_name, email, password) => {
+  connector.loginUser = async (display_name, email, password) => {
     const { client, users } = connect();
     try {
       const user = await users.findOne({
@@ -44,10 +44,15 @@ function mongoUserConnector({
           username: user.display_name,
         };
       } else {
-        return {
-          success: false,
-          message: "Issue encountered!",
-        };
+        console.log("User not found, creating new account...");
+        const signup = await connector.signup(display_name, email, password);
+
+        if (signup.success) {
+          return {
+            success: true,
+            username: display_name,
+          };
+        }
       }
     } catch (err) {
       console.error("Error logging in", err);
@@ -58,12 +63,12 @@ function mongoUserConnector({
   };
 
   connector.signup = async (display_name, email, password) => {
-    const { client, user } = connect();
+    const { client, users } = connect();
     try {
-      const users = await connector.getUsers();
+      const allUsers = await connector.getUsers();
 
-      for (let i = 0; i < users.length; i++) {
-        if (users[i].display_name == display_name) {
+      for (let i = 0; i < allUsers.length; i++) {
+        if (allUsers[i].display_name == display_name) {
           return {
             success: false,
             message: "User already exists!",
@@ -76,6 +81,11 @@ function mongoUserConnector({
         password: password,
       };
       await users.insertOne(newUser);
+
+      return {
+        success: true,
+        message: "User created!!",
+      };
     } catch (err) {
       console.error("Error signing up", err);
       throw err;
@@ -83,6 +93,8 @@ function mongoUserConnector({
       await client.close();
     }
   };
+
+  return connector;
 }
 
 const myMongoDBUsers = mongoUserConnector();

@@ -8,19 +8,10 @@ import express from "express";
 const PORT = process.env.PORT || 2000;
 const app = express();
 
+app.use(express.json());
 app.use(express.static("public"));
-
 app.locals.loggedInUser = null;
 
-app
-  .listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-  })
-  .on("error", (err) => {
-    console.error("Failed to start server:", err);
-  });
-
-app.use(express.static("public"));
 app.use("/api", apiRoute);
 app.use("/api", profileRouter);
 app.use("/api", loginRouter);
@@ -32,6 +23,14 @@ app.get("/api/posts", (req, res) => {
 });
 
 app.get("/external/gmaps", (req, res) => {
-    const {xcor,ycor} = req.query;
-    res.redirect(`https://www.google.com/maps/place/${ycor},${xcor}`);
+  const { xcor, ycor } = req.query;
+  res.redirect(`https://www.google.com/maps/place/${ycor},${xcor}`);
 });
+
+app
+  .listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  })
+  .on("error", (err) => {
+    console.error("Failed to start server:", err);
+  });
