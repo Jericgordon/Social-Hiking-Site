@@ -1,4 +1,4 @@
-import postsApi from "./routes/postsApi.js";
+import postsApi from "./routes/postsRouter.js";
 import apiRoute from "./routes/api.js";
 import express from "express";
 
@@ -20,7 +20,7 @@ app.use("/api",apiRoute);
 
 app.use("/posts",postsApi);
 
-
+//this isn't long enough for its own route, but
 app.get("/external/gmaps", (req, res) => {
     const {xcor,ycor} = req.query;
     res.redirect(`https://www.google.com/maps/place/${ycor},${xcor}`);
