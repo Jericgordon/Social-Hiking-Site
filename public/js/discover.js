@@ -153,8 +153,3 @@ function pageListeners (){
 
 const listeners = pageListeners();
 listeners.setUpAllListeners();
-
-
-// console.log("start")
-// hermes.go();
-// console.log("end")

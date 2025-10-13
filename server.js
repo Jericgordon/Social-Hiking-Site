@@ -18,12 +18,7 @@ app.use(express.static("public"))
 //app.use("/posts",PostsRoute);
 app.use("/api",apiRoute);
 
-app.get
-
-app.get("/api/posts", (req,res) => {
-    console.log(postsApi.data);
-    res.json(postsApi);
-})
+app.use("/posts",postsApi);
 
 
 app.get("/external/gmaps", (req, res) => {

@@ -72,8 +72,8 @@ function fetchDataFromAPIAndPostToPage(){
     return postFetcher;
 }
 
-console.log("hi");
+
+
 
 const hermes = fetchDataFromAPIAndPostToPage();
-
 hermes.go();
