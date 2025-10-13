@@ -58,15 +58,15 @@
             <div class="modal-body">
               <form action="/posts/new" method="post">
                 <div class="mb-2 hstack">
-                  <input name="hikeTitle" type="text" class="form-control flex-grow-1" id="HikeName" placeholder="Hike Name">
+                  <input name="hikeTitle" required type="text" class="form-control flex-grow-1" id="HikeName" placeholder="Hike Name">
                   <div class="input-group">
-                    <input name="milage" type="number" class="form-control" id="milage" placeholder="Milage">
+                    <input name="milage" required type="number" class="form-control" id="milage" placeholder="Milage">
                     <span class="input-group-text">mi</span>
                   </div>
                 </div>
                 <div class="input-group mb-2">
-                    <span class="input-group-text">rating</span>
-                    <input name="rating" type="number" min="0" max="5" class="form-control" id="milage" placeholder="?/5">
+                    <span class="input-group-text" >rating</span>
+                    <input name="rating" required type="number" min="0" max="5" class="form-control" id="milage" placeholder="?/5">
                   </div>
               <div class="input-group mb-2">
                 <span class="input-group-text">description</span>
