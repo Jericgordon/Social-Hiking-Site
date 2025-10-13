@@ -19,6 +19,28 @@ router.get("/", async (req, res) => {
   }
 });
 
+router.post("/edit", async (req, res) => {
+  try {
+    console.log("new post in",req.body.postID);
+    const postID = req.body.postID;
+    const postdata = {};
+    postdata.hikeTitle = req.body.hikeTitle;
+    postdata.milage = parseInt(req.body.milage);
+    postdata.rating = parseInt(req.body.rating);
+    postdata.time = Date.now();
+    postdata.description = req.body.description;
+    postdata.user = req.app.locals.loggedInUser || "anon";
+    postdata.trailid = parseInt(req.body.trailid);
+    console.log("Editing",postID,postdata);postdata.time = Date.now();
+    await myMongoDB.updatePost(postID,postdata);
+    res.status(201);
+    res.redirect("/");
+  } catch (err) {
+    console.error("Error in /api/posts route:", err);
+    res.status(500).json({ error: "Internal Server Error", posts: [] });
+  }
+});
+
 router.post("/new", async (req, res) => {
   try {
     console.log("new post in",req.body);
@@ -26,8 +48,9 @@ router.post("/new", async (req, res) => {
     postdata.hikeTitle = req.body.hikeTitle;
     postdata.milage = parseInt(req.body.milage);
     postdata.rating = parseInt(req.body.rating);
+    postdata.time = Date.now();
     postdata.description = req.body.description;
-    postdata.user = req.app.locals.loggedInUser;
+    postdata.user = req.app.locals.loggedInUser || "anon";
     postdata.trailid = parseInt(req.body.trailid);
     await myMongoDB.addPost(postdata);
     res.status(201);

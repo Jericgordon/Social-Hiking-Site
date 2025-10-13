@@ -23,6 +23,7 @@ function mongoPostConnector({
       const data = await posts
         .find(query)
         .limit(pageSize)
+        .sort({time:-1})
         .skip(pageSize * page)
         .toArray();
       if (me.debug) {

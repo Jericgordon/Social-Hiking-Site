@@ -80,14 +80,45 @@ function fetchProfileData() {
                     </button>
                   
                   </form>
-                  <form>
-                    <button>
+                     <button type="button" data-bs-toggle="modal" data-bs-target="#${json._id}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
                         <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
                       </svg>
                     </button> 
-                
-                </div>
+                      <div class="modal" id="${json._id}" tabindex="-1" aria-labelledby="NewPostCreation" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <h5 class="modal-title">Create New Post</h5>
+                              <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                              <form action="/posts/edit" method="post">
+                                <div class="mb-2 hstack">
+                                  <input name="postID" hidden value="${json._id}">
+                                  <input name="hikeTitle" required type="text" class="form-control flex-grow-1" id="HikeName" placeholder="Hike Name" value="${json.hikeTitle}">
+                                  <div class="input-group">
+                                    <input name="milage" required type="number" class="form-control" id="milage" placeholder="Milage" value="${json.milage}">
+                                    <span class="input-group-text">mi</span>
+                                  </div>
+                                </div>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text" >rating</span>
+                                    <input name="rating" required type="number" min="0" max="5" class="form-control" id="milage" placeholder="?/5" value="${json.rating}">
+                                  </div>
+                              <div class="input-group mb-2">
+                                <span class="input-group-text">description</span>
+                                <textarea name="description" class="form-control" aria-label="With textarea" placeholder="How was it out there?">${json.description}</textarea>
+                              </div>
+                              <input type="text" hidden="true" aria-hidden="true" name="user" value="anon">
+                              <input type="text" hidden="true" aria-hidden="true" name="trailid" value="0">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Nevermind</button>
+                                <button type="submit" class="btn btn-primary">Post!</button>
+                              </form>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
             </div>`;
     return code;
   };
