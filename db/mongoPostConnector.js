@@ -37,24 +37,26 @@ function mongoPostConnector({
   };
 
   me.getSingleTrail = async (id) => {
-  const { client, posts } = connectToPosts();
-  try {
-    const data = await posts
-      .findOne({"properties.OBJECTID":id})
-    if (me.debug) {console.log("Fetched posts from MongoDB", data)}
-    return data;
-  } catch (err) {
-    console.error("Error fetching posts from MongoDB", err);
-    throw err;
-  } finally {
-    await client.close();
-  }};
+    const { client, posts } = connectToPosts();
+    try {
+      const data = await posts.findOne({ "properties.OBJECTID": id });
+      if (me.debug) {
+        console.log("Fetched posts from MongoDB", data);
+      }
+      return data;
+    } catch (err) {
+      console.error("Error fetching posts from MongoDB", err);
+      throw err;
+    } finally {
+      await client.close();
+    }
+  };
 
   me.addPost = async (postData) => {
     const { client, posts } = connectToPosts();
     try {
       console.log(postData);
-      if (postData.trailid > 0 && postData.trailid <= 1133){
+      if (postData.trailid > 0 && postData.trailid <= 1133) {
         const trail = await me.getSingleTrail(postData.trailid);
         console.log(trail);
         postData.xcor = trail.geometry.coordinates[0][0];
@@ -62,22 +64,7 @@ function mongoPostConnector({
       }
       await posts.insertOne(postData);
       return;
-    } catch (err){
-      console.error("Error fetching posts from MongoDB", err);
-      throw err;
-    } finally {
-      await client.close();
-    }
-  }
-
-    me.deletePost = async (postId) => {
-    const { client, posts } = connectToPosts();
-    try {
-      console.log("deleting",postId);
-      
-      await posts.deleteOne({_id: new ObjectId(postId)});
-      return;
-    } catch (err){
+    } catch (err) {
       console.error("Error fetching posts from MongoDB", err);
       throw err;
     } finally {
@@ -85,14 +72,14 @@ function mongoPostConnector({
     }
   };
 
-    me.updatePost = async (postId,replacement) => {
+  me.deletePost = async (postId) => {
     const { client, posts } = connectToPosts();
     try {
-      console.log("replacing",postId);
-      
-      await posts.findOneAndReplace({_id: new ObjectId(postId)},replacement);
+      console.log("deleting", postId);
+
+      await posts.deleteOne({ _id: new ObjectId(postId) });
       return;
-    } catch (err){
+    } catch (err) {
       console.error("Error fetching posts from MongoDB", err);
       throw err;
     } finally {
@@ -100,7 +87,22 @@ function mongoPostConnector({
     }
   };
 
-  return me; 
+  me.updatePost = async (postId, replacement) => {
+    const { client, posts } = connectToPosts();
+    try {
+      console.log("replacing", postId);
+
+      await posts.findOneAndReplace({ _id: new ObjectId(postId) }, replacement);
+      return;
+    } catch (err) {
+      console.error("Error fetching posts from MongoDB", err);
+      throw err;
+    } finally {
+      await client.close();
+    }
+  };
+
+  return me;
 }
 
 const myMongoDBPosts = mongoPostConnector();

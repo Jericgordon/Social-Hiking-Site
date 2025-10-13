@@ -114,6 +114,9 @@ function mongoUserConnector({
     const { client, users } = connect();
     try {
       const user = await users.findOne({ display_name: currentName });
+      if(!user) {
+        return { success: false, message: "User not logged in" };
+      }
 
       // if new name is already taken
       if (newName && newName !== currentName) {

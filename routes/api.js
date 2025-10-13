@@ -82,6 +82,4 @@ router.get("/posts", async (req, res) => {
   }
 });
 
-
-
 export default router;

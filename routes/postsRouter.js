@@ -19,7 +19,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-router.post("/new", async (req,res) => {
+router.post("/new", async (req, res) => {
   try {
     //console.log("new post in",req.body);
     const postdata = {};
@@ -38,7 +38,7 @@ router.post("/new", async (req,res) => {
   }
 });
 
-router.delete("/" , async (req,res) => {
+router.delete("/", async (req, res) => {
   try {
     const postdata = req.body.postID;
     await myMongoDB.deletePost(postdata);
