@@ -39,6 +39,17 @@ function fetchProfileData() {
     userPostFetcher.body.appendChild(newPost);
   };
 
+  userPostFetcher.putStarValueText = (number_of_stars) => {
+    let final_string = "";
+    for (let i = 0; i < Math.round(number_of_stars); i++) {
+      final_string += `<i class="star bi bi-star-fill"></i>`;
+    }
+    for (let i = 0; i < 5 - Math.round(number_of_stars); i++) {
+      final_string += `<i class="star bi bi-star"></i>`;
+    }
+    return final_string;
+  };
+
   userPostFetcher.postBodyFiller = (json) => {
     if (userPostFetcher.debug) {
       console.log("inserting data", json);
@@ -48,7 +59,7 @@ function fetchProfileData() {
                     <h5 class="hike-title flex-grow-1">${json.hikeTitle}</h5>
                     <h6 class="milage">${json.milage}mi</h6>
                     <div class="rating">
-                        ${postFetcher.putStarValueText(json.rating)}
+                        ${userPostFetcher.putStarValueText(json.rating)}
                     </div>
                     <a class="map-link" href="/external/gmaps"><span class="material-symbols-outlined">map</span></a>
                     
