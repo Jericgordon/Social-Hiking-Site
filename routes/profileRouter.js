@@ -1,5 +1,5 @@
 import express from "express";
-import myMongoDB from "../db/mongoPostConnector.js";
+import myMongoDBPosts from "../db/mongoPostConnector.js";
 
 const router = express.Router();
 
@@ -15,7 +15,9 @@ router.get("/myPosts", async (req, res) => {
   try {
     // if user logged in
     // show posts by that user
-    const posts = await myMongoDB.getPostsByUser(username);
+    const posts = await myMongoDBPosts.getPostsByUser({
+      query: { user: username },
+    });
     res.json({ posts });
   } catch (err) {
     console.error("Error fetching user posts:", err);

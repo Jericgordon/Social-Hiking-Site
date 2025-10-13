@@ -13,9 +13,9 @@ function fetchProfileData() {
   //call the API and ask for posts
   userPostFetcher.getJson = async () => {
     if (userPostFetcher.debug) {
-      console.log("Calling /api/my-posts");
+      console.log("Calling /api/myPosts");
     }
-    const res = await fetch("/api/my-posts");
+    const res = await fetch("/api/myPosts");
     if (!res.ok) {
       console.error("Failed to fetch posts, please login");
     }
@@ -75,8 +75,6 @@ function fetchProfileData() {
   return userPostFetcher;
 }
 
-console.log("hi");
-
-const hermes = fetchDataFromAPIAndPostToPage();
+const hermes = fetchProfileData();
 
 hermes.go();
