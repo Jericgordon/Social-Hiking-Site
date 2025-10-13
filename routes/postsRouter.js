@@ -63,7 +63,7 @@ router.post("/new", async (req, res) => {
 });
 
 router.post("/delete", async (req, res) => {
-  console.log("Deleting",req.body.postID)
+  console.log("Deleting",req.body.postID);
   try {
     const postdata = req.body.postID;
     await myMongoDB.deletePost(postdata);

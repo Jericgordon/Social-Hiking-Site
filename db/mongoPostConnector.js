@@ -18,12 +18,12 @@ function mongoPostConnector({
 
   me.getPosts = async ({ query = {}, pageSize = 20, page = 0 } = {}) => {
     const { client, posts } = connectToPosts();
-    console.log("getting posts with query", {},page);
+    console.log("getting posts with query", {}, page);
     try {
       const data = await posts
         .find(query)
         .limit(pageSize)
-        .sort({time:-1})
+        .sort({ time: -1 })
         .skip(pageSize * page)
         .toArray();
       if (me.debug) {
@@ -110,7 +110,7 @@ function mongoPostConnector({
       console.log("Updating posts from", oldName, "to", newName);
       const userPosts = await posts.find({ user: oldName }).toArray();
 
-      for (let post of userPosts) {
+      for (const post of userPosts) {
         await posts.deleteOne({ _id: post._id });
 
         const updatedPost = {

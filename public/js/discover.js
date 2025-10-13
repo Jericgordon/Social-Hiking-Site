@@ -44,7 +44,7 @@ function fetchDataFromAPIAndPostToPage() {
     if (postFetcher.debug) {
       console.log("creating post", json);
     }
-    let newPost = document.createElement("div");
+    const newPost = document.createElement("div");
     newPost.classList.add("card", "trail-card");
     newPost.innerHTML = postFetcher.postBodyFiller(json);
     postFetcher.body.appendChild(newPost);

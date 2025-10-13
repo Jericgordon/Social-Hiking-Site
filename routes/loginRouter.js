@@ -69,7 +69,7 @@ router.put("/update-profile", async (req, res) => {
     );
 
     if (result.success && postResult.success) {
-      window.location.href = "/login.html"
+      window.location.href = "/login.html";
       req.app.locals.loggedInUser = display_name;
       console.log("Successfully updated user");
       res.json(result);

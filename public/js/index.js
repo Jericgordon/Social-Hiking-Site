@@ -38,7 +38,7 @@ function fetchDataFromAPIAndPostToPage() {
 
   //serve posts to local page.
   postFetcher.postJsonToLocalPage = async (json) => {
-    let newPost = document.createElement("div");
+    const newPost = document.createElement("div");
     newPost.classList.add("card", "review");
     newPost.innerHTML = postFetcher.postBodyFiller(json);
     postFetcher.body.appendChild(newPost);

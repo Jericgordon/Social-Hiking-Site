@@ -33,7 +33,7 @@ function fetchProfileData() {
 
   //serve posts to local page.
   userPostFetcher.postJsonToLocalPage = async (json) => {
-    let newPost = document.createElement("div");
+    const newPost = document.createElement("div");
     newPost.classList.add("card", "review");
     newPost.innerHTML = userPostFetcher.postBodyFiller(json);
     userPostFetcher.body.appendChild(newPost);
