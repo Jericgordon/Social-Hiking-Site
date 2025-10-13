@@ -142,3 +142,28 @@ document
       console.error("Delete profile error");
     }
   });
+
+// profile statistics
+async function updateProfileStats() {
+  try {
+    const res = await fetch("/api/myPosts");
+    if (!res.ok) {
+      console.error("Failed to fetch posts, please login");
+    }
+    const data = await res.json();
+    const posts = data.posts || data;
+    const totalPosts = posts.length;
+
+    
+    let totalDistance = 0;
+    for (let i = 0; i < posts.length; i++) {
+      totalDistance += posts[i].milage || 0;
+    }
+    document.querySelector("#total-posts").textContent = "Posts: " + totalPosts;
+    document.querySelector("#total-distance").textContent = "Distance: " + totalDistance + " miles";
+  } catch (error) {
+    console.error("Profile stats error:", error);
+  }
+}
+
+updateProfileStats()
