@@ -1,5 +1,6 @@
 import express from "express";
 import myMongoDBUsers from "../db/mongoUserConnector.js";
+import myMongoDBPosts from "../db/mongoPostConnector.js";
 
 const router = express.Router();
 
@@ -62,7 +63,12 @@ router.put("/update-profile", async (req, res) => {
       password
     );
 
-    if (result.success) {
+    const postResult = await myMongoDBPosts.updateUserPosts(
+      currentName,
+      display_name
+    );
+
+    if (result.success && postResult.success) {
       req.app.locals.loggedInUser = display_name;
       console.log("Successfully updated user");
       res.json(result);

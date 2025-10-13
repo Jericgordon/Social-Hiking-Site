@@ -31,6 +31,12 @@ function mongoUserConnector({
   connector.loginUser = async (display_name, email, password) => {
     const { client, users } = connect();
     try {
+      if (!display_name || !display_name?.trim()) {
+        return {
+          success: false,
+          message: "Please enter a display name",
+        };
+      }
       const user = await users.findOne({
         display_name: display_name,
         email: email,
@@ -38,7 +44,19 @@ function mongoUserConnector({
       });
 
       // if user found
-      if (user) {
+      if (user && display_name && email && password) {
+        if (user.password !== password) {
+          return {
+            success: false,
+            message: "Incorrect password",
+          };
+        }
+        if (user.email !== email) {
+          return {
+            success: false,
+            message: "Email does not match",
+          };
+        }
         return {
           success: true,
           username: user.display_name,
@@ -74,6 +92,12 @@ function mongoUserConnector({
     const { client, users } = connect();
     try {
       const allUsers = await connector.getUsers();
+      if (!display_name) {
+        return {
+          success: false,
+          message: "Please enter a display name",
+        };
+      }
 
       for (let i = 0; i < allUsers.length; i++) {
         if (allUsers[i].display_name == display_name) {
@@ -114,7 +138,7 @@ function mongoUserConnector({
     const { client, users } = connect();
     try {
       const user = await users.findOne({ display_name: currentName });
-      if(!user) {
+      if (!user) {
         return { success: false, message: "User not logged in" };
       }
 

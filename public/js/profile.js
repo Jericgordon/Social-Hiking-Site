@@ -65,7 +65,7 @@ function fetchProfileData() {
                     
                 </div>
                 <div class="card-middle card-title hstack">
-                    <h6 class="difficulty flex-grow-1">review bys ${json.user}</h5>
+                    <h6 class="difficulty flex-grow-1">review by ${json.user}</h5>
     
                 </div>
                 <p class="card-text">${json.description}</p>
