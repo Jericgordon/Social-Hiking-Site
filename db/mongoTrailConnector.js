@@ -17,7 +17,7 @@ function mongoTrailConnector({
   };
 
   me.getTrails = async ({ query = {}, pageSize = 20, page = 0 } = {}) => {
-    console.log(query)
+    console.log(query);
     const { client, trails } = connectToTrails();
     try {
       const data = await trails
@@ -25,7 +25,9 @@ function mongoTrailConnector({
         .limit(pageSize)
         .skip(pageSize * page)
         .toArray();
-      if (me.debug) {console.log("Fetched trails from MongoDB", data);}
+      if (me.debug) {
+        console.log("Fetched trails from MongoDB", data);
+      }
       return data;
     } catch (err) {
       console.error("Error fetching trails from MongoDB", err);
@@ -34,7 +36,7 @@ function mongoTrailConnector({
       await client.close();
     }
   };
-  return me; 
+  return me;
 }
 
 const connector = mongoTrailConnector();
