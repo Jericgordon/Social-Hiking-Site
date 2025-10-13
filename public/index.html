@@ -5,12 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home</title>
     <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
-      crossorigin="anonymous"
-    />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <!-- Icons stylesheet bootstrap for stars-->
     <link
       rel="stylesheet"
@@ -43,6 +38,9 @@
             <a href="./login.html" class="nav-link text-dark">Login</a>
           </li>
         </ul>
+
+
+        <button type="button" class="add-post-button btn btn-success" data-bs-toggle="modal" data-bs-target="#newPost">+ Post</button>
         <a
           id="profileInitial"
           href="./profile.html"
@@ -51,15 +49,48 @@
         >
       </div>
     </nav>
-    <div class="container" id="postHolder"></div>
+          <div class="modal" id="newPost" tabindex="-1" aria-labelledby="NewPostCreation" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Create New Post</h5>
+              <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form action="/posts/new" method="post">
+                <div class="mb-2 hstack">
+                  <input name="hikeTitle" required type="text" class="form-control flex-grow-1" id="HikeName" placeholder="Hike Name">
+                  <div class="input-group">
+                    <input name="milage" required type="number" class="form-control" id="milage" placeholder="Milage">
+                    <span class="input-group-text">mi</span>
+                  </div>
+                </div>
+                <div class="input-group mb-2">
+                    <span class="input-group-text" >rating</span>
+                    <input name="rating" required type="number" min="0" max="5" class="form-control" id="milage" placeholder="?/5">
+                  </div>
+              <div class="input-group mb-2">
+                <span class="input-group-text">description</span>
+                <textarea name="description" class="form-control" aria-label="With textarea" placeholder="How was it out there?"></textarea>
+              </div>
+              <input type="text" hidden="true" aria-hidden="true" name="user" value="anon">
+              <input type="text" hidden="true" aria-hidden="true" name="trailid" value="0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Nevermind</button>
+                <button type="submit" class="btn btn-primary">Post!</button>
+              </form>
+            </div>
+
+          
+          </div>
+        </div>
+      </div>
+    <div class="container" id="postHolder">
+      
+    </div>
     <footer>
       <!-- Bootstrap Js import -->
-      <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
-        crossorigin="anonymous"
-      ></script>
-      <script type="module" src="./js/nav.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
       <script src="./js/index.js" type="module"></script>
     </footer>
   </body>

@@ -1,4 +1,4 @@
-import postsApi from "./routes/postsApi.js";
+import postsApi from "./routes/postsRouter.js";
 import apiRoute from "./routes/api.js";
 import loginRouter from "./routes/loginRouter.js";
 import profileRouter from "./routes/profileRouter.js";
