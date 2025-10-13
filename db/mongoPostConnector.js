@@ -24,7 +24,7 @@ function mongoPostConnector({
         .limit(pageSize)
         .skip(pageSize * page)
         .toArray();
-      if (connector.debug) {
+      if (me.debug) {
         console.log("Fetched posts from MongoDB", data);
       }
       return data;
