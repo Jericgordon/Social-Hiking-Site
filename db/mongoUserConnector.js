@@ -161,6 +161,29 @@ function mongoUserConnector({
     }
   };
 
+  connector.deleteUser = async (currentName) => {
+    const { client, users } = connect();
+    try {
+      const user = await users.findOne({ display_name: currentName });
+      if (!user) {
+        return { success: false, message: "User not found" };
+      }
+      await users.deleteOne({ display_name: currentName });
+      const deletedUser = await users.findOne({ display_name: currentName });
+      if (!deletedUser) {
+        return {
+          success: true,
+          message: "User deleted successfully",
+        };
+      }
+      return { success: false, message: "Failed to delete user" };
+    } catch (error) {
+      return { success: false, message: "Error deleting profile" };
+    } finally {
+      await client.close();
+    }
+  };
+
   return connector;
 }
 

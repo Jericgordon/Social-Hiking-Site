@@ -78,6 +78,7 @@ function fetchProfileData() {
 const hermes = fetchProfileData();
 hermes.go();
 
+// Edit profile logic
 document
   .querySelector("#update-profile")
   .addEventListener("click", async () => {
@@ -105,5 +106,28 @@ document
       window.location.href = "/profile.html";
     } else {
       alert(result.message);
+    }
+  });
+
+// Delete profile logic
+document
+  .querySelector("#delete-profile")
+  .addEventListener("click", async () => {
+    try {
+      const response = await fetch("/api/delete-profile", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      const result = await response.json();
+      if (result.success) {
+        alert("Profile deleted!");
+        window.location.href = "/index.html";
+      } else {
+        alert(result.message);
+      }
+    } catch {
+      console.error("Delete profile error");
     }
   });
