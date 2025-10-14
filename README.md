@@ -22,11 +22,20 @@ CS5610 Project 2 - Simple backend with Node + Express + Mongo + HTML5
 ---
 
 ## Screenshots
-Screenshots (SO FAR)
-<img width="1440" height="858" alt="Screenshot 2025-10-12 at 11 22 07 AM" src="https://github.com/user-attachments/assets/d4a96919-f82d-42af-8274-1fb0ff9c129e" />
-<img width="1255" height="647" alt="Screenshot 2025-10-12 at 11 22 27 AM" src="https://github.com/user-attachments/assets/fae37cb9-939b-4a8f-8a20-342784eb6e3c" />
-<img width="1440" height="789" alt="Screenshot 2025-10-12 at 11 23 13 AM" src="https://github.com/user-attachments/assets/32c95d50-1ac8-4d9d-a46d-fbcdc01a62ef" />
-<img width="1440" height="862" alt="Screenshot 2025-10-12 at 11 24 45 AM" src="https://github.com/user-attachments/assets/5ec29a8f-5767-408c-813b-40e4cd64afc8" />
+Login Page
+<img width="1440" height="807" alt="Screenshot 2025-10-13 at 8 30 27 PM" src="https://github.com/user-attachments/assets/2f5d006f-5ee0-41d7-98c5-b8a39640d3ea" />
+
+Discover Trails Page
+<img width="1440" height="788" alt="Screenshot 2025-10-13 at 8 30 47 PM" src="https://github.com/user-attachments/assets/c8e9bf6a-8a79-4d2e-b1d6-eb4af2613d54" />
+
+Profile Page
+<img width="1437" height="503" alt="Screenshot 2025-10-13 at 8 31 13 PM" src="https://github.com/user-attachments/assets/6b22892a-057e-4427-bef0-fb829b3c3966" />
+<img width="1439" height="792" alt="Screenshot 2025-10-13 at 8 33 19 PM" src="https://github.com/user-attachments/assets/c18fa840-06e6-4064-93c9-e2f2efa2f7de" />
+<img width="1433" height="582" alt="Screenshot 2025-10-13 at 8 34 22 PM" src="https://github.com/user-attachments/assets/2fb89327-fd86-4011-9811-8bdf827f9d98" />
+
+Home Page
+<img width="1440" height="695" alt="Screenshot 2025-10-13 at 8 31 00 PM" src="https://github.com/user-attachments/assets/4ed05df5-3f02-4450-a385-b3a607404fd3" />
+<img width="772" height="373" alt="Screenshot 2025-10-13 at 8 35 25 PM" src="https://github.com/user-attachments/assets/df9b03a7-520b-4e1e-914c-3192a34993ef" />
 
 
 ---
@@ -54,6 +63,11 @@ This project uses **ESLint** and **Prettier** for formatting and linting.
 ```bash
 npm install
 ```
+
+---
+
+## Video Demonstration
+https://northeastern-my.sharepoint.com/:v:/r/personal/gordon_jen1_northeastern_edu/Documents/Recordings/meet-20251013_181648-Meeting%20Recording.mp4?csf=1&web=1&e=jpp0dQ
 
 ---
 
