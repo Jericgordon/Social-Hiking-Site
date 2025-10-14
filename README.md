@@ -1,7 +1,9 @@
 # Social-Hiking-Site
 
 ## Description
-CS5610 Project 2 - Simple backend with Node + Express + Mongo + HTML5
+CS5610 Project 2
+
+Social hiking site built with Node, Express, and MongoDB where users can view trails in colorado and upload reviews of their own experiences!
 
 - **Authors:** Jen Gordon and Kinsey Bellerose
 - **Website Link:** https://social-hiking-site.onrender.com/
@@ -37,7 +39,6 @@ Home Page
 <img width="1440" height="695" alt="Screenshot 2025-10-13 at 8 31 00 PM" src="https://github.com/user-attachments/assets/4ed05df5-3f02-4450-a385-b3a607404fd3" />
 <img width="772" height="373" alt="Screenshot 2025-10-13 at 8 35 25 PM" src="https://github.com/user-attachments/assets/df9b03a7-520b-4e1e-914c-3192a34993ef" />
 
-
 ---
 
 ## Technologies Used
@@ -68,6 +69,11 @@ npm install
 
 ## Video Demonstration
 https://northeastern-my.sharepoint.com/:v:/r/personal/gordon_jen1_northeastern_edu/Documents/Recordings/meet-20251013_181648-Meeting%20Recording.mp4?csf=1&web=1&e=jpp0dQ
+
+---
+
+## Slides
+https://docs.google.com/presentation/d/1txH5sPRbvo8fmd20d0_bZwAmJJDgjtOaLhuLAzft1w4/edit?usp=sharing
 
 ---
 
