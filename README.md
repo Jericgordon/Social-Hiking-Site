@@ -12,9 +12,6 @@ Social hiking site built with Node, Express, and MongoDB where users can view tr
 
 ---
 
-## Project Objective
-
-
 ### Site Structure  
 - **Posts (`index.html`)** - Homepage listing all user posts
 - **Login (`login.html`)** - Login page for users
