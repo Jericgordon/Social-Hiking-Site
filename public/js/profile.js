@@ -17,7 +17,14 @@ function fetchProfileData() {
     }
     const res = await fetch("/api/myPosts");
     if (!res.ok) {
-      console.error("Failed to fetch posts, please login");
+      userPostFetcher.body.innerHTML = `<div class="card border border-danger">
+                                          <div class="card-body">
+                                            <div class="card-title hstack">
+                                              <h5 class="hike-title flex-grow-1">Please log in to see your posts</h5>
+                                            </div>
+                                          </div>
+                                        </div>`;
+      return;
     }
 
     //convert to JSON
@@ -199,6 +206,8 @@ async function updateProfileStats() {
     const res = await fetch("/api/myPosts");
     if (!res.ok) {
       console.error("Failed to fetch posts, please login");
+      document.querySelector("#stats-container").style.display = "none";
+      return;
     }
     const data = await res.json();
     const posts = data.posts || data;
@@ -208,6 +217,7 @@ async function updateProfileStats() {
     for (let i = 0; i < posts.length; i++) {
       totalDistance += posts[i].milage || 0;
     }
+    document.querySelector("#stats-container").style.display = "block";
     document.querySelector("#total-posts").textContent = "Posts: " + totalPosts;
     document.querySelector("#total-distance").textContent =
       "Distance: " + totalDistance + " miles";

@@ -138,6 +138,7 @@ function mongoUserConnector({
     const { client, users } = connect();
     try {
       const user = await users.findOne({ display_name: currentName });
+      console.log("Current user:", user);
       if (!user) {
         return { success: false, message: "User not logged in" };
       }
@@ -159,27 +160,32 @@ function mongoUserConnector({
         newPassword,
       });
 
-      if (!user) {
-        return { success: false, message: "User not found" };
-      }
-
-      console.log("Found user:", user);
-
-      await users.deleteOne({ display_name: currentName });
-
       const updatedUser = {
+        ...user,
         display_name: newName || user.display_name,
         email: newEmail || user.email,
         password: newPassword || user.password,
       };
+      console.log("updatedUser data: ", updatedUser);
 
-      await users.insertOne(updatedUser);
-      console.log("User updated successfully");
+      const result = await users.replaceOne(
+        { display_name: currentName },
+        updatedUser
+      );
 
-      return {
-        success: true,
-        message: "User updated successfully",
-      };
+      if (result.modifiedCount > 0) {
+        console.log("User updated successfully");
+        return {
+          success: true,
+          message: "User updated successfully",
+        }
+      } else {
+        console.log("No changes made to the user");
+        return {
+          success: true,
+          message: "No changes made to the user",
+        }
+      }
     } catch (err) {
       console.error("Error updating user profile", err);
       return { success: false, message: "Error updating profile" };

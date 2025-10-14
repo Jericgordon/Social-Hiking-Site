@@ -45,6 +45,7 @@ router.post("/logout", (req, res) => {
 
 router.put("/update-profile", async (req, res) => {
   const currentName = req.app.locals.loggedInUser;
+  console.log("currentName", currentName);
   if (!currentName) {
     return res.status(401).json({ error: "User not logged in" });
   }
@@ -52,9 +53,20 @@ router.put("/update-profile", async (req, res) => {
   try {
     let { display_name, email, password } = req.body;
 
-    display_name = display_name || null;
-    email = email || null;
-    password = password || null;
+    // save inputs and remove whitespace
+    display_name = display_name?.trim() || null;
+    email = email?.trim() || null;
+    password = password?.trim() || null;
+
+    console.log(
+      "sending displayname ",
+      display_name,
+      " email ",
+      email,
+      " password ",
+      password,
+      "to mongoDBUsers"
+    );
 
     const result = await myMongoDBUsers.updateUserProfile(
       currentName,
@@ -63,14 +75,19 @@ router.put("/update-profile", async (req, res) => {
       password
     );
 
-    const postResult = await myMongoDBPosts.updateUserPosts(
-      currentName,
-      display_name
-    );
-
-    if (result.success && postResult.success) {
-      window.location.href = "/login.html";
-      req.app.locals.loggedInUser = display_name;
+    if (display_name && display_name !== currentName) {
+      const postResult = await myMongoDBPosts.updateUserPosts(
+        currentName,
+        display_name
+      );
+      if (!postResult.success) {
+        console.log("Failed to update posts:", postResult.message);
+      }
+    }
+    if (result.success) {
+      if (display_name && display_name !== currentName) {
+        req.app.locals.loggedInUser = display_name;
+      }
       console.log("Successfully updated user");
       res.json(result);
     } else {
