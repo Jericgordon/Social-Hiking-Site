@@ -67,6 +67,8 @@ npm install
 ## Video Demonstration
 https://northeastern-my.sharepoint.com/:v:/r/personal/gordon_jen1_northeastern_edu/Documents/Recordings/meet-20251013_181648-Meeting%20Recording.mp4?csf=1&web=1&e=jpp0dQ
 
+https://youtu.be/YiqKT2MVYk4
+
 ---
 
 ## Slides
